@@ -1,0 +1,3 @@
+const limits=Object.freeze({'Xanax Insurance':3,'Happy Jump Insurance':3,'Candy Jump Insurance':4,'Ecstasy Insurance':4,'7 Day Xanax Insurance':1});
+export function preparePayment(title,units){if(!Object.hasOwn(limits,title)||!Number.isInteger(units)||units<1||units>limits[title])throw Error('Invalid policy or units');return {message:title,units,xanax:title==='7 Day Xanax Insurance'?24:units,website:'https://www.torn.com/item.php'};}
+export function prepareLotto(eligible){if(eligible!==true)throw Error('Coverage not eligible');return {message:'FYMB LOTTO',xanax:20,website:'https://www.torn.com/item.php'};}
