@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>FYMB | Customer Portal</title>
+
+<style>
+:root {
+    color-scheme: dark;
+    --bg:#0b0811;
+    --panel:#171020;
+    --border:#3d2955;
+    --purple:#bd91ff;
+    --muted:#a99bb9;
+    --white:#f7f2ff;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {
+    margin:0;
+    background:var(--bg);
+    color:var(--white);
+    font-family:Arial,sans-serif;
+    line-height:1.5;
+}
+header {
+    border-bottom:1px solid var(--border);
+    background:#100b18;
+}
+.header-inner {
+    max-width:1100px;
+    margin:auto;
+    padding:18px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+}
+.brand {
+    font-size:25px;
+    font-weight:900;
+    color:var(--purple);
+    letter-spacing:2px;
+}
+.brand small {
+    display:block;
+    font-size:10px;
+    color:var(--muted);
+    letter-spacing:1.5px;
+}
+main {
+    max-width:1100px;
+    margin:auto;
+    padding:25px 18px 60px;
+}
+h1,h2,h3 {line-height:1.25}
+h1 {font-size:clamp(25px,5vw,36px)}
+h2 {font-size:21px}
+h3 {font-size:17px;margin:0}
+p {color:var(--muted)}
+.card {
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:22px;
+    margin-bottom:16px;
+}
+.login {
+    max-width:460px;
+    margin:35px auto;
+}
+.center {text-align:center}
+.notice {
+    padding:13px;
+    border-radius:10px;
+    background:#261939;
+    color:#d4baff;
+    font-size:13px;
+    margin:15px 0;
+}
+button,a,input {font:inherit}
+button {
+    min-height:46px;
+    cursor:pointer;
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:12px 17px;
+    background:#28183e;
+    color:var(--white);
+    font-weight:700;
+}
+button:hover {background:#3b235b}
+button:focus-visible,a:focus-visible {
+    outline:3px solid var(--purple);
+    outline-offset:3px;
+}
+button.primary {
+    background:#7642bb;
+    border-color:#925bdf;
+}
+button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+.full {width:100%}
+input {
+    width:100%;
+    padding:14px;
+    border:1px solid #594078;
+    border-radius:10px;
+    background:#0d0915;
+    color:var(--white);
+    margin:8px 0 16px;
+}
+a {color:var(--purple)}
+.muted {color:var(--muted);font-size:13px}
+.grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;
+}
+.grid .card {margin:0;padding:17px}
+.number {
+    color:var(--purple);
+    font-size:28px;
+    font-weight:800;
+    margin-top:7px;
+}
+.row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+.status {
+    color:#8ce7af;
+    background:#163425;
+    border-radius:20px;
+    padding:5px 12px;
+    font-size:12px;
+}
+.actions {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+}
+.actions button {min-height:65px}
+.progress {
+    height:8px;
+    background:#352346;
+    border-radius:20px;
+    overflow:hidden;
+}
+.progress span {
+    display:block;
+    width:65%;
+    height:100%;
+    background:#a675ed;
+}
+dialog {
+    width:min(94vw,600px);
+    max-height:85vh;
+    overflow:auto;
+    background:var(--panel);
+    color:var(--white);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:0;
+}
+dialog::backdrop {
+    background:rgba(0,0,0,.8);
+}
+.dialog-header {
+    position:sticky;
+    top:0;
+    background:var(--panel);
+    padding:16px;
+    border-bottom:1px solid var(--border);
+}
+.dialog-body {padding:20px}
+.table-wrap {overflow-x:auto}
+table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+}
+th,td {
+    text-align:left;
+    padding:12px 8px;
+    border-bottom:1px solid var(--border);
+}
+th {color:var(--purple)}
+footer {
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+    padding:20px;
+}
+@media(max-width:700px) {
+    .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card {padding:17px}
+    .login {margin:12px auto}
+    .number {font-size:23px}
+    main {padding:16px 12px 35px}
+}
+@media(max-width:350px) {
+    .actions {grid-template-columns:1fr}
+}
+ .card, .dialog-body {overflow-wrap:anywhere} .header-inner {flex-wrap:wrap} .grid > *, .actions > * {min-width:0} input {font-size:16px} dialog {max-height:85dvh} @media(max-width:480px){.actions{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+    <div class="brand">
+        FYMB
+        <small>OVERDOSE INSURANCE</small>
+    </div>
+    <button id="logout" hidden>Logout</button>
+</div>
+</header>
+
+<main>
+
+<section id="login" class="login">
+    <div class="center">
+        <h1>Customer Portal</h1>
+        <p>Protect your investment.<br>Manage your coverage.</p>
+    </div>
+
+    <div class="card">
+        <h2>Customer Login</h2>
+        <p>Sign in using a Torn Minimal Access API key. Create a separate key named FYMB Insurance and select Minimal Access.</p>
+
+        <label for="privateToken">Private test token</label><input id="privateToken" type="password" autocomplete="off"><label for="apiKey">Torn Minimal Access API Key</label>
+        <input id="apiKey"
+            type="password"
+            placeholder="Enter your Minimal Access API key"
+            autocomplete="off"
+            disabled>
+
+        <button id="secureLogin" class="primary full" disabled>
+            Secure Login
+        </button>
+
+        <p class="muted center">
+            No separate email or password required.
+        </p>
+
+        <p class="center">
+            <a href="https://www.torn.com/preferences.php#tab=api"
+                target="_blank"
+                rel="noopener noreferrer">
+                Create Minimal Access API Key
+            </a>
+        </p>
+
+        <div class="notice">
+            Private hosted test only. Public access remains disabled.
+        </div>
+
+        <p id="status" role="status"></p>
+    </div>
+</section>
+
+<section id="dashboard" hidden>
+
+    <h1 id="name"></h1><p id="identity"></p><div class="grid" id="stats"></div><h2>Active Coverage</h2><div id="coverage"></div><button id="refresh">Refresh session</button><p id="dashStatus" role="status"></p>
+    <h2>7-Day Coverage</h2><div id="weekly" class="card"></div><h2>Customer Actions</h2>
+
+    <div class="actions">
+        <button data-panel="renew">Renew 7-Day Policy</button><button data-panel="purchase">
+            Purchase Insurance
+        </button>
+        <button data-panel="claim">
+            Submit Claim
+        </button>
+        <button data-panel="history">
+            Policy History
+        </button>
+        <button data-panel="payouts">
+            Payout History
+        </button>
+        <button data-panel="lotto">
+            FYMB LOTTO
+        </button>
+        <button data-panel="account">
+            Account Information
+        </button>
+    </div>
+
+</section>
+
+</main>
+
+<dialog id="modal">
+    <div class="dialog-header row">
+        <h3 id="modalTitle"></h3>
+        <button id="closeModal" aria-label="Close">X</button>
+    </div>
+    <div id="modalBody" class="dialog-body"></div>
+</dialog>
+
+<footer>
+    FYMB Overdose Insurance | Protect Your Investment
+</footer>
+
+<script src="./ui.js" type="module"></script>
+</body></html>
