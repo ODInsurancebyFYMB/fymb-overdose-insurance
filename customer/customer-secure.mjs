@@ -10,6 +10,17 @@ const CONFIG = Object.freeze({
 });
 
 let session = null;
+const storageKey = 'fymb.customer.public.session.v1';
+function persist() { try { if(session) globalThis.sessionStorage.setItem(storageKey, JSON.stringify(session)); else globalThis.sessionStorage.removeItem(storageKey); } catch {} }
+function clearSession() { session = null; persist(); }
+async function restoreSession() {
+    requireLive();
+    let saved;
+    try { saved = JSON.parse(globalThis.sessionStorage.getItem(storageKey)); } catch { clearSession(); return null; }
+    if (!saved) return null;
+    try { acceptSession(saved, true); return await loadDashboard(); }
+    catch (error) { try { await logout(); } catch {} throw error; }
+}
 let generation = 0;
 let refreshTask = null;
 let countdown = null;
@@ -39,7 +50,7 @@ async function request(url, options) {
     return response.json();
 }
 
-function acceptSession(value) {
+function acceptSession(value, restoring = false) {
     if (!value ||
         typeof value.access_token !== "string" ||
         typeof value.refresh_token !== "string" ||
@@ -55,7 +66,7 @@ function acceptSession(value) {
     );
 
     if (!Number.isFinite(expiresAt) ||
-        expiresAt <= Date.now() / 1000) {
+        expiresAt <= 0 || (!restoring && expiresAt <= Date.now() / 1000)) {
         throw new Error("Invalid session expiration.");
     }
 
@@ -64,6 +75,7 @@ function acceptSession(value) {
         refresh_token: value.refresh_token,
         expires_at: expiresAt
     };
+    persist();
 }
 
 async function login(apiKey, challenge) {
@@ -76,7 +88,7 @@ async function login(apiKey, challenge) {
     if (typeof challenge !== "string" || !challenge || challenge.length > 2048) throw new Error("Complete security verification.");
     const attempt = ++generation;
     refreshTask = null;
-    session = null;
+    clearSession();
 
     const result = await request(
         CONFIG.loginEndpoint,
@@ -139,7 +151,7 @@ async function accessToken() {
             return session.access_token;
         } catch (error) {
             if (attempt === generation) {
-                session = null;
+                clearSession();
             }
             throw error;
         }
@@ -193,7 +205,7 @@ async function logout() {
     const previous = session;
 
     ++generation;
-    session = null;
+    clearSession();
     refreshTask = null;
 
     clearInterval(countdown);
@@ -459,6 +471,7 @@ verifyLocalHelpers();
 
 export {
     login,
+    restoreSession,
     logout,
     loadDashboard,
     renderDashboard,
